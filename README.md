@@ -58,3 +58,4 @@ poetry run python -m unittest discover hr_ml_api/tests
 
 -   The setup uses **Docker-in-Docker** (via `docker-socket-proxy`) to allow Airflow to spawn sibling containers for isolated DBT and ML tasks.
 -   Ensure your `.env` credentials match your local setup if you change defaults.
+- Poetry is used for local development (type checking, linting, etc, but not for production).
