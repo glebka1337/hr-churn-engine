@@ -1,0 +1,6 @@
+pandas
+scikit-learn
+imbalanced-learn
+sqlalchemy
+psycopg2-binary
+boto3

@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+boto3
+pandas
+scikit-learn
+imbalanced-learn
+python-multipart
+asyncpg
+sqlalchemy
+psycopg2-binary
+redis

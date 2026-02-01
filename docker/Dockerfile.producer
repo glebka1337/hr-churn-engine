@@ -1,0 +1,17 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements_producer.txt .
+RUN pip install --no-cache-dir -r requirements_producer.txt
+
+COPY ml_scripts/producer.py /app/ml_scripts/producer.py
+
+COPY data /app/data
+
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "/app/ml_scripts/producer.py"]

@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: mart_hr_dashboard
+    description: "HR dashboard with department-level attrition metrics"
+    
+    tests:
+      - dbt_utils.expression_is_true:
+          expression: "attrition_count <= total_employees"
+      
+      - dbt_utils.expression_is_true:
+          expression: "attrition_rate_percent >= 0 and attrition_rate_percent <= 100"
+      
+      - dbt_utils.expression_is_true:
+          expression: "avg_income > 0"
+      
+      - dbt_utils.expression_is_true:
+          expression: "avg_work_life_balance >= 1 and avg_work_life_balance <= 4"
+
+    columns:
+      - name: department
+        description: "Department name"
+        tests:
+          - not_null
+
+      - name: job_role
+        description: "Job role name"
+        tests:
+          - not_null
+          
+      - name: total_employees
+        description: "Total number of employees"
+        tests:
+          - not_null
+      
+      - name: attrition_rate_percent
+        description: "Attrition rate as percentage"
+        tests:
+          - not_null
+      
+      - name: avg_income
+        description: "Average monthly income"
+        tests:
+          - not_null
+      
+      - name: avg_work_life_balance
+        description: "Average work-life balance score"
+        tests:
+          - not_null
+      
+      - name: avg_years_at_company
+        description: "Average years at company"
+        tests:
+          - not_null
+
+      - name: attrition_count
+        description: "Number of employees who left"
+        tests:
+          - not_null

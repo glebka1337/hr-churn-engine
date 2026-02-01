@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: hr_source
+    database: "{{ env_var('HR_DB_NAME', 'hr_analytics_db') | trim }}"
+    schema: public
+    tables:
+      - name: raw_hr_data
+        identifier: "{{ env_var('HR_RAW_TABLE_NAME', 'raw_hr_data') | trim }}"

@@ -1,0 +1,32 @@
+name: 'hr_dbt_project'
+version: '1.0.0'
+
+profile: 'hr_dbt_project'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         
+  - "target"
+  - "dbt_packages"
+
+models:
+  hr_dbt_project:
+    +schema: hr_analytics
+    +materialized: view
+
+    staging:
+      +materialized: view
+      +schema: "{{ env_var('DBT_SCHEMA_STAGING', 'hr_staging') }}" 
+    
+    intermediate:
+      +materialized: view
+      +schema: "{{ env_var('DBT_SCHEMA_INTERMEDIATE', 'hr_intermediate') }}" 
+    
+    marts:
+      +materialized: table
+      +schema: "{{ env_var('DBT_SCHEMA_MARTS', 'hr_marts') }}"

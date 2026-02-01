@@ -1,0 +1,14 @@
+FROM ghcr.io/dbt-labs/dbt-postgres:1.7.2
+
+WORKDIR /usr/app/dbt
+
+COPY hr_dbt_project/profiles.yml /root/.dbt/profiles.yml
+
+COPY hr_dbt_project/dbt_project.yml .
+COPY hr_dbt_project/packages.yml .
+
+RUN dbt deps
+
+COPY hr_dbt_project/ .
+
+ENTRYPOINT ["dbt"]

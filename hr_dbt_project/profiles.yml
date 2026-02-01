@@ -1,0 +1,13 @@
+hr_dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      threads: 4
+      host: "{{ env_var('POSTGRES_HOST', 'postgres') }}"
+      port: 5432
+      user: "{{ env_var('POSTGRES_USER', 'admin') }}"
+      pass: "{{ env_var('POSTGRES_PASSWORD', 'postgres')}}"
+      dbname: "{{ env_var('HR_DB_NAME', 'hr_analytics_db') }}"
+      schema: public
+      keepalives_idle: 0
